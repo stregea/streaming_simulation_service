@@ -4,6 +4,7 @@ import com.streaming.library.enums.Sport;
 import com.streaming.simulation_service.factory.matchprogress.soccer.SoccerMatchProgressFactory;
 import com.streaming.simulation_service.factory.matchprogress.MatchProgressFactory;
 import com.streaming.simulation_service.progress.soccer.SoccerMatchProgress;
+import com.streaming.simulation_service.util.ClassTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * @see MatchProgressFactory
  */
 @ExtendWith(MockitoExtension.class)
-public class SoccerMatchProgressFactoryTest {
+public class SoccerMatchProgressFactoryTest implements ClassTest {
 
     /**
      * The {@link SoccerMatchProgressFactory} instance under test.
@@ -29,6 +30,7 @@ public class SoccerMatchProgressFactoryTest {
      * Set up the test environment before each test case.
      */
     @BeforeEach
+    @Override
     public void setUp() {
         soccerMatchProgressFactory = new SoccerMatchProgressFactory();
     }

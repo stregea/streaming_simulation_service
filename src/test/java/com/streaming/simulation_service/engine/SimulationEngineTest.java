@@ -7,6 +7,7 @@ import com.streaming.simulation_service.kafka.producer.MatchEventProducer;
 import com.streaming.simulation_service.registry.SimulatorRegistry;
 import com.streaming.simulation_service.simulators.Simulator;
 import com.streaming.simulation_service.state.SimulationMatchState;
+import com.streaming.simulation_service.util.ClassTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,7 +28,7 @@ import static org.mockito.Mockito.when;
  * @see SimulationEngine
  */
 @ExtendWith(MockitoExtension.class)
-public class SimulationEngineTest {
+public class SimulationEngineTest implements ClassTest {
 
     /**
      * Mocked {@link SimulatorRegistry} object.
@@ -56,6 +57,7 @@ public class SimulationEngineTest {
      * Set up the test environment before each test case.
      */
     @BeforeEach
+    @Override
     public void setUp() {
         simulationEngine = new SimulationEngine(simulatorRegistry, matchEventProducer);
     }

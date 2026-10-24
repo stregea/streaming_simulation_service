@@ -9,6 +9,7 @@ import com.streaming.simulation_service.registry.ActiveMatchesRegistry;
 import com.streaming.simulation_service.registry.MatchProgressRegistry;
 import com.streaming.simulation_service.registry.TeamFactoryRegistry;
 import com.streaming.simulation_service.state.SimulationMatchState;
+import com.streaming.simulation_service.util.ClassTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,7 +30,7 @@ import static org.mockito.Mockito.when;
  * @see SimulationLifecycleManager
  */
 @ExtendWith(MockitoExtension.class)
-public class SimulationLifecycleManagerTest {
+public class SimulationLifecycleManagerTest implements ClassTest {
 
     /**
      * Mocked {@link ActiveMatchesRegistry} object.
@@ -58,6 +59,7 @@ public class SimulationLifecycleManagerTest {
      * Set up the test environment before each test case.
      */
     @BeforeEach
+    @Override
     public void setUp() {
         lifecycleManager = new SimulationLifecycleManager(registry, teamFactoryRegistry, matchProgressRegistry);
     }

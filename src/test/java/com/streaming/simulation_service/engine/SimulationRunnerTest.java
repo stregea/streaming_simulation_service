@@ -1,5 +1,6 @@
 package com.streaming.simulation_service.engine;
 
+import com.streaming.simulation_service.util.ClassTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,7 +15,7 @@ import static org.mockito.Mockito.verify;
  * @see SimulationRunner
  */
 @ExtendWith(MockitoExtension.class)
-public class SimulationRunnerTest {
+public class SimulationRunnerTest implements ClassTest {
 
     /**
      * Mocked {@link SimulationOrchestrator} object.
@@ -31,6 +32,7 @@ public class SimulationRunnerTest {
      * Set up the test environment before each test case.
      */
     @BeforeEach
+    @Override
     public void setUp() {
         simulationRunner = new SimulationRunner(simulationOrchestrator);
     }

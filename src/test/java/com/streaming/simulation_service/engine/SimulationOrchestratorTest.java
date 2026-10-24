@@ -4,6 +4,7 @@ import com.streaming.library.enums.Sport;
 import com.streaming.library.model.record.Match;
 import com.streaming.simulation_service.registry.ActiveMatchesRegistry;
 import com.streaming.simulation_service.state.SimulationMatchState;
+import com.streaming.simulation_service.util.ClassTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,7 +26,7 @@ import static org.mockito.Mockito.when;
  * @see SimulationOrchestrator
  */
 @ExtendWith(MockitoExtension.class)
-public class SimulationOrchestratorTest {
+public class SimulationOrchestratorTest implements ClassTest {
 
     /**
      * Mocked {@link ActiveMatchesRegistry} object.
@@ -54,6 +55,7 @@ public class SimulationOrchestratorTest {
      * Set up the test environment before each test case.
      */
     @BeforeEach
+    @Override
     public void setUp() {
         // Initialize the SimulationOrchestrator with mocked dependencies.
         orchestrator = new SimulationOrchestrator(registry, lifecycleManager, simulationEngine);
