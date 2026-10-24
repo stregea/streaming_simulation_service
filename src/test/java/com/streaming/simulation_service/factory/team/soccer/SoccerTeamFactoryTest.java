@@ -5,6 +5,7 @@ import com.streaming.library.enums.position.Position;
 import com.streaming.library.enums.position.soccer.SoccerPosition;
 import com.streaming.library.model.record.Player;
 import com.streaming.library.model.record.Team;
+import com.streaming.simulation_service.factory.matchprogress.MatchProgressFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -16,6 +17,12 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.AssertionsKt.assertNotNull;
 
+/**
+ * Unit tests for the {@link SoccerTeamFactory} class.
+ *
+ * @see SoccerTeamFactory
+ * @see MatchProgressFactory
+ */
 @ExtendWith(MockitoExtension.class)
 public class SoccerTeamFactoryTest {
 
