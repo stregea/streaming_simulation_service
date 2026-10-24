@@ -25,8 +25,7 @@ public class MatchEventProducer {
      * <p>The value is resolved from configuration using the property
      * {@code simulation.kafka.match-event-topic}.</p>
      */
-    @Value("${simulation.kafka.match-event-topic}")
-    private String matchEventTopic;
+    private final String matchEventTopic;
 
     /**
      * Spring Kafka template used for publishing messages to Kafka topics.
@@ -37,9 +36,11 @@ public class MatchEventProducer {
      * Create a new {@code MatchEventProducer} with the configured Kafka template.
      *
      * @param kafkaTemplate the Spring Kafka template used to send {@link MatchEvent}'s to Kafka.
+     * @param matchEventTopic the Kafka topic name for publishing match events.
      */
-    public MatchEventProducer(KafkaTemplate<String, MatchEvent> kafkaTemplate) {
+    public MatchEventProducer(KafkaTemplate<String, MatchEvent> kafkaTemplate, @Value("${simulation.kafka.match-event-topic}") String matchEventTopic) {
         this.kafkaTemplate = kafkaTemplate;
+        this.matchEventTopic = matchEventTopic;
     }
 
     /**
