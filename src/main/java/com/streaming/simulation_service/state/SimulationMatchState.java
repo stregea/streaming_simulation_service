@@ -15,8 +15,9 @@ import java.time.Instant;
  * <p>This class is intended to be a lightweight, mutable holder of commonly accessed
  * simulation properties such as which team is currently acting (performing the most-recent action or holding initiative), whether the match has ended, and a timestamp
  * of the most recent simulated event, it is not intended to be a persistence entity.</p>
- *
+ * <p>
  * todo: rename to SimulationContext / MatchContext
+ *
  * @see Match
  * @see Team
  * @see MatchProgress
@@ -163,6 +164,15 @@ public class SimulationMatchState {
      */
     public Score getScore() {
         return score;
+    }
+
+    /**
+     * Set the {@link Score} of this state.
+     *
+     * @param score The {@link Score} to set.
+     */
+    public void setScore(Score score) {
+        this.score = score;
     }
 
     /**
