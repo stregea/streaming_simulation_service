@@ -83,8 +83,8 @@ public class SoccerMatchProgress implements MatchProgress {
         }
 
         previousEventTime = currentTimestamp;
-        System.out.println("DEBUGGING: " + matchEvent.matchId());
-        System.out.println("DEBUGGING: elapsedSeconds: " + elapsedSeconds);
+//        System.out.println("DEBUGGING: " + matchEvent.matchId());
+//        System.out.println("DEBUGGING: elapsedSeconds: " + elapsedSeconds);
 
         return Math.toIntExact(elapsedSeconds);
     }
