@@ -2,7 +2,6 @@ package com.streaming.simulation_service.progress.soccer;
 
 import com.streaming.library.enums.Sport;
 import com.streaming.library.model.record.event.MatchEvent;
-import com.streaming.simulation_service.state.SimulationMatchState;
 import com.streaming.simulation_service.util.ClassTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
