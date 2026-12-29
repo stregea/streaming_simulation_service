@@ -78,7 +78,11 @@ tasks.jacocoTestReport {
 		files(
 			classDirectories.files.map {
 				fileTree(it) {
-					exclude("**/enums/**")
+					exclude(
+						"**/enums/**",
+						"**/config/**",
+						"**/SimulationServiceApplication.class"
+					)
 				}
 			}
 		)
