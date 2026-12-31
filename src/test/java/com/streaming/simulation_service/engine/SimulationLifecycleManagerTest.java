@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.UUID;
 
@@ -22,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
@@ -108,5 +111,33 @@ public class SimulationLifecycleManagerTest implements ClassTest {
                 teamFactoryRegistry,
                 matchProgressRegistry
         ).verifyNoMoreInteractions();
+    }
+
+    /**
+     * Test that {@link SimulationLifecycleManager} bootstraps
+     * the configured number of matches on initialization.
+     */
+    @Test
+    public void testBootStrapMatches() {
+        // Arrange
+        ReflectionTestUtils.setField(lifecycleManager, "MAX_MATCHES", 5);
+
+        MatchProgressFactory matchProgressFactory = mock(MatchProgressFactory.class);
+        TeamFactory teamFactory = mock(TeamFactory.class);
+
+        when(teamFactoryRegistry.getTeamFactory(any())).thenReturn(teamFactory);
+        when(teamFactory.createTeam()).thenAnswer(i -> mock(Team.class));
+        when(matchProgressRegistry.getMatchProgressFactory(any())).thenReturn(matchProgressFactory);
+        when(matchProgressFactory.createMatchProgress()).thenReturn(mock(MatchProgress.class));
+
+        // Invoke 'bootStrapMatches'.
+        ReflectionTestUtils.invokeMethod(lifecycleManager, "bootStrapMatches");
+
+        // Verify the methods were called the correct number of times.
+        verify(registry, times(5)).addMatch(any(SimulationMatchState.class));
+        verify(teamFactoryRegistry, times(10)).getTeamFactory(any());
+        verify(teamFactory, times(10)).createTeam();
+        verify(matchProgressRegistry, times(5)).getMatchProgressFactory(any());
+        verify(matchProgressFactory, times(5)).createMatchProgress();
     }
 }
