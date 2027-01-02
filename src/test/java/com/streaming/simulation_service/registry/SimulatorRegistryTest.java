@@ -35,7 +35,7 @@ public class SimulatorRegistryTest {
     }
 
     /**
-     * Set up the list of simulators to return for the {@link SimulatorRegistry}.
+     * Set up the list of {@link Simulator}'s to return for the {@link SimulatorRegistry}.
      *
      * @return a {@link List} of {@link Simulator} objects.
      */
