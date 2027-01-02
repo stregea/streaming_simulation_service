@@ -82,7 +82,7 @@ public class SoccerSimulatorTest implements SimulatorTest {
     public void testGenerateEvent() {
         // Having it run 10 times to handle the random nature of the event selection and make sure all line
         // are covered by the test.
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 25; i++) {
             MatchEvent event = soccerSimulator.generateEvent(simulationMatchState);
 
             assertNotNull(event);
